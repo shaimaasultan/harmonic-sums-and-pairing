@@ -1,0 +1,381 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,fancyhdr,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{15364A}
+\hypersetup{pdftitle={Harmonic Partial Sums and Unit-Valued Pairing},pdfauthor={Shaimaa Said Soltan}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\textcolor{ink}{HARMONIC SUMS}}
+\fancyhead[R]{\small Discussion paper}\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\newcommand{\PZ}{\operatorname{PZ}}
+\newcommand{\Ht}{\widetilde H}
+\newcommand{\Tt}{\widetilde T}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} Harmonic Partial Sums\\[4pt] and Unit-Valued Pairing}\\[10pt]
+{\large A finite-sum formulation with synchronized auxiliary indices}\\[6pt]
+{\large Shaimaa Said Soltan}\\[4pt]
+{\small November 28, 2026}\\[5pt]
+{\small Written and reviewed using GPT}
+\end{center}
+\begin{abstract}
+Two rational sums are expressed through harmonic numbers, then reorganized into complementary terms whose pairwise sums equal one. The resulting auxiliary sums share an index range and have the same number of terms. This yields an exact representation of a harmonic partial sum using only the complementary auxiliary sum. We distinguish a sum's numerical value, its number of terms, and its chosen subscript throughout.
+\end{abstract}
+\section{Definitions and the starting series}
+For an integer $m\geq 1$, define the harmonic number and the conversation's partial-zeta notation by
+\begin{equation}
+H_m=\sum_{k=0}^{m-1}\frac1{k+1},
+\qquad \PZ_m(1):=\sum_{k=0}^{m-1}\frac1{k+1}=H_m.
+\end{equation}
+The symbol $\PZ_m(1)$ is a notation adopted here for a finite partial sum. The infinite harmonic series diverges; it is not a finite value of $\zeta(1)$.
+
+For $n\geq1$, let
+\begin{align}
+S_n^+&=\sum_{k=0}^{n-1}\frac{k+3}{k+2}
+=\frac32+\frac43+\cdots+\frac{n+2}{n+1},\\
+S_n^-&=-S_n^+,\\
+T_n&=\sum_{k=0}^{n-1}\frac{k+2}{k+3}
+=\frac23+\frac34+\cdots+\frac{n+1}{n+2}.
+\end{align}
+Set $S_0^+=S_0^-=T_0=0$. Since the summands satisfy
+\[
+\frac{k+3}{k+2}=1+\frac1{k+2},\qquad
+\frac{k+2}{k+3}=1-\frac1{k+3},
+\]
+we obtain
+\begin{equation}\boxed{
+S_n^+=n+H_{n+1}-1,\qquad
+T_n=n+\frac32-H_{n+2}.}
+\end{equation}
+The infinite positive $S$ and $T$ sums diverge to $+\infty$, while the negative $S$ sum diverges to $-\infty$. All manipulations below concern finite sums.
+\newpage
+\section{Recovering the harmonic partial sum}
+Consecutive harmonic numbers obey
+\begin{equation}
+H_{n+2}=H_{n+1}+\frac1{n+2}.
+\end{equation}
+Using this relation in the formulas for $S_n^+$ and $T_n$ gives
+\begin{equation}\boxed{
+\PZ_{n+1}(1)=\frac12\left(S_n^+-T_n+\frac52-\frac1{n+2}\right).}
+\end{equation}
+For the negative series, the same identity reads
+\begin{equation}\boxed{
+\PZ_{n+1}(1)=\frac12\left(-S_n^--T_n+\frac52-\frac1{n+2}\right).}
+\end{equation}
+Thus the sign of the $S$ term depends on which definition is used. Adding the two positive sums instead cancels the harmonic contribution:
+\begin{equation}
+S_n^++T_n=2n+\frac12-\frac1{n+2}.
+\end{equation}
+\subsection*{Pairing after removing the first $S$ term}
+Removing $3/2$ leaves $n-1$ terms. Matching denominators gives
+\begin{align}
+\left(S_n^+-\frac32\right)-T_{n-1}
+&=\sum_{j=3}^{n+1}\left(\frac{j+1}{j}-\frac{j-1}{j}\right)
+=2\left(H_{n+1}-\frac32\right),\\
+\left(S_n^+-\frac32\right)+T_{n-1}
+&=\sum_{j=3}^{n+1}\left(\frac{j+1}{j}+\frac{j-1}{j}\right)
+=2(n-1).
+\end{align}
+For $n=1$, these sums are empty and equal zero. The addition identity allows us to eliminate $S_n^+$:
+\[
+S_n^+-\frac32=2(n-1)-T_{n-1}.
+\]
+Substitution into equation (7) gives
+\begin{equation}\boxed{
+\PZ_{n+1}(1)=n+1-\frac{T_{n-1}+T_n}{2}-\frac1{2(n+2)}.}
+\end{equation}
+Finally, $T_n=T_{n-1}+(n+1)/(n+2)$ simplifies this to
+\begin{equation}\boxed{\PZ_{n+1}(1)=n+\frac12-T_{n-1}.}\end{equation}
+These are exact finite identities, obtained without taking any divergent-series differences.
+\newpage
+\section{Synchronized auxiliary sums}
+The central construction of the discussion starts with
+\begin{equation}\boxed{H_{n+2}+T_n=n+\frac32.}\end{equation}
+Its direct termwise expansion is
+\[
+1+\frac12+
+\left(\frac13+\frac23\right)+\cdots+
+\left(\frac1{n+2}+\frac{n+1}{n+2}\right).
+\]
+There are $n$ unit-valued pairs and two unpaired terms, $1$ and $1/2$.
+
+To obtain two equal-length sums with the same summation bounds, define, now for $n\geq0$,
+\begin{align}
+\Ht_n&:=\sum_{k=0}^{n}\frac1{k+2}
+=\frac12+\frac13+\cdots+\frac1{n+2}=H_{n+2}-1,\\
+\Tt_n&:=\sum_{k=0}^{n}\frac{k+1}{k+2}
+=\frac12+\frac23+\cdots+\frac{n+1}{n+2}=T_n+\frac12.
+\end{align}
+\subsection*{The first pair and the general pattern}
+With these term patterns fixed, the first complementary pair is necessarily
+\[
+\frac12+\frac12=1.
+\]
+Every subsequent pair follows the same rule:
+\[
+\frac1{k+2}+\frac{k+1}{k+2}=1.
+\]
+Both auxiliary sums contain $n+1$ terms because their common index runs from $0$ through $n$. Hence
+\begin{equation}\boxed{\Ht_n+\Tt_n=\sum_{k=0}^{n}1=n+1.}\end{equation}
+Restoring the harmonic series' initial term $1$ yields the main representation:
+\begin{equation}\boxed{
+\PZ_{n+2}(1)=1+\Ht_n=n+2-\Tt_n.}
+\end{equation}
+Both auxiliary quantities use subscript $n$; no auxiliary sum with subscript $n+1$ is required in this representation.
+\subsection*{Bookkeeping when splitting the initial unit}
+Splitting $1$ into two halves can display the new first pair, but preserving the original sum leaves a residual half:
+\[
+H_{n+2}+T_n
+=\frac12+\left(\frac12+\frac12\right)
++\sum_{j=3}^{n+2}\left(\frac1j+\frac{j-1}{j}\right)
+=\frac12+\Ht_n+\Tt_n.
+\]
+Equivalently, removing $1$ from $H_{n+2}$ and adding $1/2$ to $T_n$ reduces their combined value by $1/2$. This accounts exactly for the change from $n+3/2$ to $n+1$.
+\newpage
+\section{Term counts, values, and indices}
+The following counts refer to the explicitly displayed summands, before any terms are combined.
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.28\linewidth}p{0.18\linewidth}p{0.42\linewidth}@{}}
+\toprule
+Expression & Individual terms & Pair structure or interpretation\\
+\midrule
+$H_{n+2}$ & $n+2$ & Consecutive reciprocals, starting at $1$\\[5pt]
+$T_n$ & $n$ & Complementary terms, starting at $2/3$\\[5pt]
+$H_{n+2}+T_n$ & $2n+2$ & $n$ unit-valued pairs; two unpaired terms\\[5pt]
+$\Ht_n$ & $n+1$ & Reciprocals, starting at $1/2$\\[5pt]
+$\Tt_n$ & $n+1$ & Complements, starting at $1/2$\\[5pt]
+$\Ht_n+\Tt_n$ & $2n+2$ & $n+1$ unit-valued pairs\\[5pt]
+$1+\Ht_n$ & $n+2$ & Exactly $\PZ_{n+2}(1)=H_{n+2}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+A term's value and a term count are distinct: $1/2$ is one term with value one-half. For the auxiliary paired sum, its numerical value also equals its pair count because every pair has value one.
+
+The subscript $n$ of $\Ht_n$ records the chosen auxiliary index, not its number of terms. In contrast, $H_m$ and $\PZ_m(1)$ conventionally have exactly $m$ harmonic terms. Thus $\Ht_n=H_{n+2}-1$ is an index-shift identity, not a difference in the term counts of harmonic and partial-zeta sums.
+\subsection*{A concrete check: $n=2$}
+\[
+H_4=1+\frac12+\frac13+\frac14=\frac{25}{12},
+\qquad T_2=\frac23+\frac34=\frac{17}{12}.
+\]
+The original sum is $H_4+T_2=42/12=7/2=2+3/2$. The auxiliary sums are
+\[
+\Ht_2=\frac12+\frac13+\frac14=\frac{13}{12},\qquad
+\Tt_2=\frac12+\frac23+\frac34=\frac{23}{12}.
+\]
+Their three pairs sum to $3$, and
+\[
+\PZ_4(1)=1+\frac{13}{12}
+=4-\frac{23}{12}=\frac{25}{12}.
+\]
+\newpage
+\section{Starting the harmonic sum at index zero}
+The opening definitions use a summation index starting at zero. This changes the index labels while preserving the original terms. For $n\geq1$,
+\begin{equation}\boxed{
+H_n=\PZ_n(1)=\sum_{k=0}^{n-1}\frac1{k+1}
+=1+\frac12+\frac13+\cdots+\frac1n.}
+\end{equation}
+There are exactly $n$ terms: the first is obtained at $k=0$ and the last at $k=n-1$.
+
+If the upper summation bound is instead $n$, there is one additional term:
+\begin{equation}\boxed{
+\sum_{k=0}^{n}\frac1{k+1}
+=1+\frac12+\cdots+\frac1{n+1}
+=H_{n+1}=\PZ_{n+1}(1).}
+\end{equation}
+Thus an index ranging from $0$ through $n$ gives $n+1$ terms, whereas an index ranging from $0$ through $n-1$ gives $n$ terms. The denominator must also be shifted: using $1/k$ at $k=0$ would introduce the undefined quantity $1/0$.
+\subsection*{Connection with the auxiliary harmonic sum}
+The auxiliary sum starts with a different denominator:
+\[
+\Ht_n=\sum_{k=0}^{n}\frac1{k+2}
+=\frac12+\frac13+\cdots+\frac1{n+2}.
+\]
+It contains $n+1$ terms. Adding the initial harmonic term $1$ gives
+\begin{equation}\boxed{
+1+\Ht_n
+=\sum_{k=0}^{n+1}\frac1{k+1}
+=H_{n+2}=\PZ_{n+2}(1).}
+\end{equation}
+This is consistent with the synchronized pairing identity:
+\[
+\Ht_n+\Tt_n=n+1,
+\qquad
+\PZ_{n+2}(1)=n+2-\Tt_n.
+\]
+In particular, starting a summation index at zero does not insert a new harmonic term. The upper bound and the denominator together determine which terms are included.
+
+\newpage
+\section{A common range from zero to $n$}
+For $n\geq0$, the five sums $H_{n+1}$, $S_n$, $Q_n$, $\Ht_n$, and $\Tt_n$ run from $k=0$ through $k=n$. Each has $n+1$ displayed terms, including the initial zero in $Q_n$. The table also includes $H_{n+2}$ for comparison.
+
+\textbf{Updated notation for $S_n$.} In this section, $S_n$ is the new sum starting at $2$. It is distinct from the earlier $S_n^+$ starting at $3/2$:
+\[
+S_n=2+S_n^+.
+\]
+The symbols $S_n^+$ and $S_n^-$ in the earlier sections retain their original meanings.
+\begin{center}
+\renewcommand{\arraystretch}{2.2}
+\small
+\begin{tabular}{@{}p{0.12\linewidth}p{0.25\linewidth}p{0.43\linewidth}p{0.10\linewidth}@{}}
+\toprule
+Sum & Definition & Expansion & Terms\\
+\midrule
+$H_{n+1}$ & $\displaystyle\sum_{k=0}^{n}\frac1{k+1}$ & $\displaystyle 1+\frac12+\cdots+\frac1{n+1}$ & $n+1$\\
+$H_{n+2}$ & $\displaystyle\sum_{k=0}^{n+1}\frac1{k+1}$ & $\displaystyle 1+\frac12+\cdots+\frac1{n+2}$ & $n+2$\\
+$S_n$ & $\displaystyle\sum_{k=0}^{n}\frac{k+2}{k+1}$ & $\displaystyle 2+\frac32+\cdots+\frac{n+2}{n+1}$ & $n+1$\\
+$Q_n$ & $\displaystyle\sum_{k=0}^{n}\frac{k}{k+1}$ & $\displaystyle 0+\frac12+\cdots+\frac{n}{n+1}$ & $n+1$\\
+$\Ht_n$ & $\displaystyle\sum_{k=0}^{n}\frac1{k+2}$ & $\displaystyle\frac12+\frac13+\cdots+\frac1{n+2}$ & $n+1$\\
+$\Tt_n$ & $\displaystyle\sum_{k=0}^{n}\frac{k+1}{k+2}$ & $\displaystyle\frac12+\frac23+\cdots+\frac{n+1}{n+2}$ & $n+1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $H_{n+1}=\PZ_{n+1}(1)$ and $H_{n+2}=\PZ_{n+2}(1)$. The sum $H_{n+2}$ has one more term than each of the other five sums: $H_{n+2}=H_{n+1}+1/(n+2)=1+\Ht_n$. At $n=0$, $H_{n+2}=H_2=1+1/2$ has two terms, while each other sum has one. The ellipses describe larger $n$.
+\subsection*{Adding and subtracting a sum of ones}
+Termwise addition and subtraction give
+\[
+1+\frac1{k+1}=\frac{k+2}{k+1},\qquad
+1-\frac1{k+1}=\frac{k}{k+1}.
+\]
+Since $\sum_{k=0}^{n}1=n+1$, it follows that
+\begin{equation}\boxed{
+S_n=n+1+H_{n+1},\qquad Q_n=n+1-H_{n+1}.}
+\end{equation}
+Their corresponding terms sum to two and differ by twice the harmonic term:
+\[
+\frac{k+2}{k+1}+\frac{k}{k+1}=2,\qquad
+\frac{k+2}{k+1}-\frac{k}{k+1}=\frac2{k+1}.
+\]
+\newpage
+\subsection*{Relations among the sums}
+The basic formulas are
+\begin{equation}\boxed{\begin{aligned}
+S_n&=n+1+H_{n+1},& Q_n&=n+1-H_{n+1},\\
+\Ht_n&=H_{n+2}-1,& \Tt_n&=n+2-H_{n+2}.
+\end{aligned}}\end{equation}
+Pairing terms over the common range gives
+\begin{equation}\boxed{\begin{aligned}
+S_n+Q_n&=2(n+1),\\
+S_n-Q_n&=2H_{n+1},\\
+H_{n+1}+Q_n&=n+1,\\
+\Ht_n+\Tt_n&=n+1.
+\end{aligned}}\end{equation}
+The two denominator patterns are connected by their endpoints:
+\begin{equation}\boxed{\begin{aligned}
+H_{n+1}&=1+\Ht_n-\frac1{n+2},\\
+\Tt_n&=Q_n+\frac{n+1}{n+2},\\
+S_n&=n+2+\Ht_n-\frac1{n+2}.
+\end{aligned}}\end{equation}
+Consequently, the harmonic partial sums can be recovered as
+\begin{equation}\boxed{
+\PZ_{n+1}(1)=\frac{S_n-Q_n}{2}=n+1-Q_n,}
+\end{equation}
+and
+\begin{equation}\boxed{
+\PZ_{n+2}(1)=1+\Ht_n=n+2-\Tt_n.}
+\end{equation}
+\subsection*{Retaining the original $T_n$}
+The original $T_n$ still starts at $2/3$ and contains $n$ terms. It can be expressed using the common range followed by an endpoint correction:
+\begin{equation}\boxed{
+T_n=\Tt_n-\frac12
+=\sum_{k=0}^{n}\frac{k+1}{k+2}-\frac12.}
+\end{equation}
+Thus the full sum on the right has $n+1$ summands, while subtraction of its initial $1/2$ recovers the original $n$-term sum. At $n=0$, this gives $T_0=0$.
+
+\newpage
+\section{Joining the two harmonic partial-sum representations}
+The sums $S_n$ and $Q_n$ recover the harmonic sum with $n+1$ terms, while the auxiliary sums recover the harmonic sum with $n+2$ terms:
+\[
+\PZ_{n+1}(1)=\frac{S_n-Q_n}{2},\qquad
+\PZ_{n+2}(1)=1+\Ht_n=n+2-\Tt_n.
+\]
+The connection is the final reciprocal added to the shorter harmonic sum:
+\begin{equation}\boxed{
+\PZ_{n+2}(1)=\PZ_{n+1}(1)+\frac1{n+2}.}
+\end{equation}
+Thus the two representations join in a single identity:
+\begin{equation}\boxed{
+\frac{S_n-Q_n}{2}+\frac1{n+2}
+=1+\Ht_n=n+2-\Tt_n.}
+\end{equation}
+\subsection*{The starting case $n=0$}
+The common summation range $k=0,\ldots,n$ contains one index when $n=0$. In this case,
+\[
+S_0=2,\qquad Q_0=0,\qquad
+\Ht_0=\frac12,\qquad \Tt_0=\frac12.
+\]
+There is exactly one auxiliary pair, consisting of two individual terms:
+\[
+\Ht_0+\Tt_0=\frac12+\frac12=1.
+\]
+The two harmonic partial sums are
+\[
+\PZ_1(1)=\frac{S_0-Q_0}{2}=1,\qquad
+\PZ_2(1)=1+\Ht_0=1+\frac12=\frac32.
+\]
+Consequently, equation (29) at $n=0$ gives exactly
+\begin{equation}\boxed{
+\PZ_2(1)=\PZ_1(1)+\frac12.}
+\end{equation}
+\subsection*{What the indices and pairing count}
+At $n=0$, there is one unit-valued auxiliary pair, $\PZ_1(1)$ has one harmonic term, and $\PZ_2(1)$ has two harmonic terms. More generally, the auxiliary pairing has $n+1$ pairs, whereas the restored harmonic sum $1+\Ht_n$ has $n+2$ individual terms.
+
+The increment $1/(n+2)$ is the value of one additional harmonic term; it equals $1/2$ in the starting case. The common auxiliary index $n$ therefore accommodates both harmonic endpoints, $n+1$ and $n+2$, while keeping their term counts explicit.
+
+\newpage
+\subsection*{Synchronization of unit-valued pairs}
+Both auxiliary sums use the same range $k=0,\ldots,n$, with the fixed complementary pattern
+\[
+\frac1{k+2}+\frac{k+1}{k+2}=1.
+\]
+Within this construction, every term has a corresponding partner and every pair has value exactly one. At $n=0$, $\Tt_0=1/2$, so its harmonic partner is necessarily
+\[
+\boxed{\Ht_0=1-\Tt_0=\frac12.}
+\]
+This starting value belongs to the auxiliary harmonic sum. Restoring the initial harmonic term $1=\PZ_1(1)$ gives
+\[
+\PZ_2(1)=1+\Ht_0=\PZ_1(1)+\frac12.
+\]
+Thus the auxiliary starting value $1/2$ is exactly the additional harmonic term in the $n=0$ case of the consecutive-partial-sum identity. The requirement follows from the fixed complementary terms, not from the index labels alone.
+
+\subsection*{Index bounds and the auxiliary starting value}
+Changing the upper bound from $n-1$ to $n$ and choosing the auxiliary starting value are separate operations. Keeping the summand $1/(k+1)$ fixed gives
+\[
+\sum_{k=0}^{n-1}\frac1{k+1}=H_n,\qquad
+\sum_{k=0}^{n}\frac1{k+1}=H_{n+1}.
+\]
+For $n\geq1$, this change adds the term $1/(n+1)$ and increases the term count from $n$ to $n+1$. It does not change the first summand, which remains $1$.
+
+In contrast, $\Ht_n$ uses the summand $1/(k+2)$, beginning at $1/2$. Its starting value $\Ht_0=1/2$ follows from that fixed summand and its complementary pairing with $\Tt_0=1/2$, not from extending an upper bound. Synchronizing the auxiliary sums gives equal term counts, but equal term counts alone do not determine the values of their terms.
+
+The notation $\Ht_0=1/2$ must therefore be retained: it is the auxiliary harmonic sum at index zero. The ordinary harmonic empty sum, if extended to index zero, is $H_0=0$. Finally, the full $H_{n+2}=1+\Ht_n$ still contains $n+2$ terms, one more than either auxiliary sum.
+
+\subsection*{Central starting-case distinction}
+A central point of this paper is that $H_0$ is zero, not one, whereas $\Ht_0$ is one-half:
+\[
+\boxed{H_0=0,\qquad H_1=1,\qquad \Ht_0=\frac12.}
+\]
+The ordinary sum $H_0$ has no terms. Each auxiliary sum at $n=0$ has one term, forming the complete pair $\Ht_0+\Tt_0=1/2+1/2=1$. Keeping the bounds and term patterns synchronized prevents confusing that first pair with the empty harmonic sum $H_0$. Synchronization resolves this bookkeeping ambiguity; it does not change the definition of the ordinary harmonic numbers.
+
+\newpage
+\section{Scope of the results}
+The paper establishes exact identities for finite harmonic partial sums using complementary rational sums. The zero-based definitions of $S_n$, $Q_n$, $\Ht_n$, and $\Tt_n$ use the common range $k=0,\ldots,n$. The resulting representations are
+\[
+\PZ_{n+1}(1)=\frac{S_n-Q_n}{2},\qquad
+\PZ_{n+2}(1)=1+\Ht_n=n+2-\Tt_n,
+\]
+joined by the consecutive-partial-sum identity
+\[
+\PZ_{n+2}(1)-\PZ_{n+1}(1)=\frac1{n+2}.
+\]
+The case $n=0$ gives $\PZ_2(1)=\PZ_1(1)+1/2$, where the added $1/2$ is the auxiliary starting term $\Ht_0$ required by the fixed unit-valued pairing.
+
+The auxiliary construction aligns $n+1$ complementary pairs, each of value one. It distinguishes the number of individual terms, the number of pairs, and the numerical value of their sum. In particular, synchronization keeps the first auxiliary pair distinct from the empty harmonic sum: $H_0=0$, $H_1=1$, and $\Ht_0=1/2$. Restoring the initial harmonic term gives $n+2$ harmonic terms. With the auxiliary term patterns fixed, their first pair is $1/2+1/2$; the shared subscript is a defined indexing convention, rather than a claim that this is the only possible indexing of two sums.
+
+These results are finite-sum rearrangements and endpoint identities. They do not assign a finite value to the divergent harmonic series or establish a new zeta functional equation. The notation $\PZ_m(1)$ denotes $H_m$ throughout. In particular, $\Tt_n$ also grows without bound, so the expression $n+2-\Tt_n$ is an exact finite-$n$ representation and is not an evaluation obtained by subtracting two infinite values.
+
+\textit{Source note.} This paper organizes the definitions, calculations, and term-counting discussion from the conversation. Notation and endpoint bookkeeping have been made explicit so that all stated identities hold as finite sums.
+\end{document}
+
+

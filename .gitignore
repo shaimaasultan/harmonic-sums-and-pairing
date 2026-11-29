@@ -1,0 +1,7 @@
+# Generated Python and LaTeX intermediates
+__pycache__/
+*.pyc
+*.aux
+*.log
+*.out
+*.synctex.gz
