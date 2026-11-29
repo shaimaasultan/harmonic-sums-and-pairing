@@ -2,6 +2,8 @@
 \usepackage[margin=0.85in]{geometry}
 \usepackage{amsmath,amssymb,booktabs,array,fancyhdr,xcolor}
 \usepackage[hidelinks]{hyperref}
+\usepackage{graphicx}
+\graphicspath{{../assets/}{./}}
 \definecolor{ink}{HTML}{15364A}
 \hypersetup{pdftitle={Harmonic Partial Sums and Unit-Valued Pairing},pdfauthor={Shaimaa Said Soltan}}
 \setlength{\parindent}{0pt}
@@ -22,6 +24,7 @@
 \end{center}
 \begin{abstract}
 Two rational sums are expressed through harmonic numbers, then reorganized into complementary terms whose pairwise sums equal one. The resulting auxiliary sums share an index range and have the same number of terms. This yields an exact representation of a harmonic partial sum using only the complementary auxiliary sum. We distinguish a sum's numerical value, its number of terms, and its chosen subscript throughout.
+The construction also extends to reciprocal-square-root partial sums: the pair total remains one, while the initial components become $1/\sqrt2$ and $1-1/\sqrt2$.
 \end{abstract}
 \section{Definitions and the starting series}
 For an integer $m\geq 1$, define the harmonic number and the conversation's partial-zeta notation by
@@ -359,6 +362,63 @@ A central point of this paper is that $H_0$ is zero, not one, whereas $\Ht_0$ is
 The ordinary sum $H_0$ has no terms. Each auxiliary sum at $n=0$ has one term, forming the complete pair $\Ht_0+\Tt_0=1/2+1/2=1$. Keeping the bounds and term patterns synchronized prevents confusing that first pair with the empty harmonic sum $H_0$. Synchronization resolves this bookkeeping ambiguity; it does not change the definition of the ordinary harmonic numbers.
 
 \newpage
+\section{Extension to reciprocal-square-root partial sums}
+The boundary between the two components of the original bars has height $1/(k+2)$. Writing the denominator as $x=k+2$, this follows $1/x$, not $1/\sqrt{x}$. Replacing it by $1/\sqrt{x}$ gives a new complementary construction with the same unit-valued pair totals.
+
+For $m\geq1$, extend the finite partial-sum notation by
+\begin{equation}
+\PZ_m\!\left(\frac12\right):=\sum_{j=1}^{m}\frac1{\sqrt j}
+=1+\frac1{\sqrt2}+\cdots+\frac1{\sqrt m}.
+\end{equation}
+For $n\geq0$, define
+\begin{align}
+A_n&:=\sum_{k=0}^{n}\frac1{\sqrt{k+2}},\\
+B_n&:=\sum_{k=0}^{n}\left(1-\frac1{\sqrt{k+2}}\right).
+\end{align}
+Both sums contain $n+1$ terms. Each corresponding pair is exactly one:
+\[
+\frac1{\sqrt{k+2}}+\left(1-\frac1{\sqrt{k+2}}\right)=1.
+\]
+Consequently,
+\begin{equation}\boxed{A_n+B_n=n+1,\qquad
+\PZ_{n+2}\!\left(\frac12\right)=1+A_n=n+2-B_n.}
+\end{equation}
+\subsection*{The first pair and the endpoint relation}
+Synchronization retains one complete pair at $n=0$, but it does not require equal halves. The fixed half-power terms give
+\[
+A_0=\frac1{\sqrt2}\approx0.7071,\qquad
+B_0=1-\frac1{\sqrt2}\approx0.2929.
+\]
+Their exact sum is one. The consecutive partial sums satisfy
+\begin{equation}\boxed{
+\PZ_{n+2}\!\left(\frac12\right)
+=\PZ_{n+1}\!\left(\frac12\right)+\frac1{\sqrt{n+2}}.}
+\end{equation}
+At $n=0$, this gives
+\[
+\boxed{\PZ_2\!\left(\frac12\right)
+=\PZ_1\!\left(\frac12\right)+\frac1{\sqrt2}
+=1+\frac1{\sqrt2}.}
+\]
+The first-pair values follow from the selected summand and its complement. Thus the original equal-halves result is specific to the reciprocal construction, while synchronized unit-valued pairing also works for the half-power construction.
+
+\newpage
+\subsection*{Graphical comparison of the two boundaries}
+\begin{center}
+\includegraphics[width=\linewidth]{half-power-pairing.png}
+\end{center}
+\textbf{Left:} reciprocal-square-root terms form the lower bar components; their complements fill each bar to height one. The dark points mark the boundary at the sampled indices. The first pair is approximately $0.7071+0.2929=1$.
+
+\textbf{Right:} the half-power boundary follows $1/\sqrt{x}$, while the original harmonic boundary follows $1/x$. The denominator coordinate is $x=k+2$, so the first auxiliary bar ($k=0$) samples $x=2$. The plotted lines display the continuous functions; the bars and marked points use discrete terms.
+
+Both constructions have $n+1$ auxiliary pairs, although the component values differ. Each restored partial sum includes its initial term $1$, giving $n+2$ terms:
+\[
+\PZ_{n+2}(1)=1+\Ht_n,\qquad
+\PZ_{n+2}\!\left(\frac12\right)=1+A_n.
+\]
+In both cases, the index-zero auxiliary sum has one term. The ordinary empty partial sum has no terms and is zero.
+
+\newpage
 \section{Scope of the results}
 The paper establishes exact identities for finite harmonic partial sums using complementary rational sums. The zero-based definitions of $S_n$, $Q_n$, $\Ht_n$, and $\Tt_n$ use the common range $k=0,\ldots,n$. The resulting representations are
 \[
@@ -373,7 +433,9 @@ The case $n=0$ gives $\PZ_2(1)=\PZ_1(1)+1/2$, where the added $1/2$ is the auxil
 
 The auxiliary construction aligns $n+1$ complementary pairs, each of value one. It distinguishes the number of individual terms, the number of pairs, and the numerical value of their sum. In particular, synchronization keeps the first auxiliary pair distinct from the empty harmonic sum: $H_0=0$, $H_1=1$, and $\Ht_0=1/2$. Restoring the initial harmonic term gives $n+2$ harmonic terms. With the auxiliary term patterns fixed, their first pair is $1/2+1/2$; the shared subscript is a defined indexing convention, rather than a claim that this is the only possible indexing of two sums.
 
-These results are finite-sum rearrangements and endpoint identities. They do not assign a finite value to the divergent harmonic series or establish a new zeta functional equation. The notation $\PZ_m(1)$ denotes $H_m$ throughout. In particular, $\Tt_n$ also grows without bound, so the expression $n+2-\Tt_n$ is an exact finite-$n$ representation and is not an evaluation obtained by subtracting two infinite values.
+The extension to $\PZ_m(1/2)=\sum_{j=1}^{m}j^{-1/2}$ preserves synchronized unit-valued pairs. Its auxiliary sums satisfy $A_n+B_n=n+1$ and $\PZ_{n+2}(1/2)=n+2-B_n$. At $n=0$, the first pair is $1/\sqrt2$ and $1-1/\sqrt2$, rather than equal halves. This shows that synchronization fixes the pairing and counts, while the selected summand determines the component values.
+
+These results are finite-sum rearrangements and endpoint identities. The infinite sums of reciprocals and reciprocal square roots both diverge; these identities do not regularize those series or establish a new zeta functional equation. The notation $\PZ_m(1)$ denotes $H_m$, and $\PZ_m(1/2)$ denotes a finite partial sum, not the analytically continued value $\zeta(1/2)$. The expressions $n+2-\Tt_n$ and $n+2-B_n$ are used at finite $n$, without subtracting infinite values.
 
 \textit{Source note.} This paper organizes the definitions, calculations, and term-counting discussion from the conversation. Notation and endpoint bookkeeping have been made explicit so that all stated identities hold as finite sums.
 \end{document}
